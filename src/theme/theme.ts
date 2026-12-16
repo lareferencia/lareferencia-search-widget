@@ -81,7 +81,7 @@ const pillVariant = definePartsStyle(() => {
       borderRadius: '20px',
       fontWeight: '600',
       color: 'rgba(255,255,255,0.60)',
-      fontSize: '11px',
+      fontSize: '16px',
       px: '10px',
       py: '4px',
       minH: 'unset',

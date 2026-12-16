@@ -18,10 +18,10 @@ export const ListItemComponent = ({ item, maxCount }: ListItemComponentProps) =>
     <Box as="li" listStyleType="none" py="2px">
       {/* Label + count */}
       <Box display="flex" justifyContent="space-between" alignItems="baseline" mb="3px">
-        <Text fontSize="11px" fontWeight="600" color="rgba(255,255,255,0.75)" noOfLines={1}>
+        <Text fontSize="16px" fontWeight="600" color="rgba(255,255,255,0.75)" noOfLines={1}>
           {capitalizeFirstLetter(t(item.value))}
         </Text>
-        <Text fontSize="10px" fontWeight="600" color="rgba(255,255,255,0.50)" ml={2} flexShrink={0}>
+        <Text fontSize="15px" fontWeight="600" color="rgba(255,255,255,0.50)" ml={2} flexShrink={0}>
           {item.count.toLocaleString()}
         </Text>
       </Box>

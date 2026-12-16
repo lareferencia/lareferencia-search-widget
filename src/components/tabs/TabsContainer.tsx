@@ -96,12 +96,12 @@ const StatChip = ({ value, label, loading }: StatChipProps) => (
     {loading ? (
       <Skeleton h="16px" w="50px" mb="2px" startColor="whiteAlpha.200" endColor="whiteAlpha.100" borderRadius="md" />
     ) : (
-      <Text fontSize="md" fontWeight="600" color="white" lineHeight="1" letterSpacing="-0.3px">
+      <Text fontSize="21px" fontWeight="600" color="white" lineHeight="1" letterSpacing="-0.3px">
         {value ?? '—'}
       </Text>
     )}
     <Text
-      fontSize="9px"
+      fontSize="14px"
       fontWeight="600"
       color="rgba(255,255,255,0.50)"
       textTransform="uppercase"
