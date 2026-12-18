@@ -1,7 +1,6 @@
 import { Box } from "@chakra-ui/react";
 import * as echarts from "echarts";
 import { useEffect, useRef } from "react";
-import { useTranslation } from "../../../hooks/useTranslation";
 import { FacetItem } from "../../../interfaces/api-response";
 
 interface PieChartProps {
@@ -9,7 +8,6 @@ interface PieChartProps {
 }
 
 export const PieChart: React.FC<PieChartProps> = ({ data }) => {
-  const { t } = useTranslation();
   const chartRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -19,7 +17,7 @@ export const PieChart: React.FC<PieChartProps> = ({ data }) => {
 
     const chartData = data.slice(0, 6).map((item) => ({
       value: item.count,
-      name: t(item.value),
+      name: item.translated || item.value,
     }));
 
     chart.setOption({
@@ -92,7 +90,7 @@ export const PieChart: React.FC<PieChartProps> = ({ data }) => {
       ro.disconnect();
       chart.dispose();
     };
-  }, [data, t]);
+  }, [data]);
 
   return (
     <Box height="100%" width="100%">

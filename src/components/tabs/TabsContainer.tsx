@@ -14,6 +14,7 @@ interface TabsContainerProps {
 export const TabsContainer = ({ onTabChange }: TabsContainerProps) => {
   const { t } = useTranslation();
   const { data, loading } = useWidgetData();
+console.log(data);
 
   return (
     <Box layerStyle="glassmorphismHero" overflow="hidden" flex="1 1 0" minW={0}>
