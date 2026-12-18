@@ -1,6 +1,7 @@
 import { Box } from "@chakra-ui/react";
 import * as echarts from "echarts";
 import { useEffect, useRef } from "react";
+import { useTranslation } from "../../../hooks/useTranslation";
 import { FacetItem } from "../../../interfaces/api-response";
 
 interface BarChartProps {
@@ -8,6 +9,7 @@ interface BarChartProps {
 }
 
 export const BarChart: React.FC<BarChartProps> = ({ data }) => {
+  const { t } = useTranslation();
   const chartRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -18,7 +20,7 @@ export const BarChart: React.FC<BarChartProps> = ({ data }) => {
     // Sort data if needed, but assuming data is already sorted by count
     const chartData = data.slice(0, 6).map((item) => ({
       value: item.count,
-      name: item.translated || item.value,
+      name: t(item.value),
     }));
 
     // Calculate total for percentages
@@ -92,7 +94,7 @@ export const BarChart: React.FC<BarChartProps> = ({ data }) => {
       ro.disconnect();
       chart.dispose();
     };
-  }, [data]);
+  }, [data, t]);
 
   return (
     <Box height="100%">

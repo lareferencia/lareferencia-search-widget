@@ -1,4 +1,5 @@
 import { Box, Text } from "@chakra-ui/react";
+import { useTranslation } from "../../../../hooks/useTranslation";
 import { FacetItem } from "../../../../interfaces/api-response";
 
 const capitalizeFirstLetter = (s: string) =>
@@ -10,15 +11,15 @@ interface ListItemComponentProps {
 }
 
 export const ListItemComponent = ({ item, maxCount }: ListItemComponentProps) => {
+  const { t } = useTranslation();
   const pct = maxCount > 0 ? (item.count / maxCount) * 100 : 0;
-  const label = item.translated || item.value;
 
   return (
     <Box as="li" listStyleType="none" py="2px">
       {/* Label + count */}
       <Box display="flex" justifyContent="space-between" alignItems="baseline" mb="3px">
         <Text fontSize="16px" fontWeight="600" color="rgba(255,255,255,0.75)" noOfLines={1}>
-          {capitalizeFirstLetter(label)}
+          {capitalizeFirstLetter(t(item.value))}
         </Text>
         <Text fontSize="15px" fontWeight="600" color="rgba(255,255,255,0.50)" ml={2} flexShrink={0}>
           {item.count.toLocaleString()}

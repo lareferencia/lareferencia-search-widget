@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { fetchFormats, fetchLanguages, fetchNetworks } from "../api/api";
 import { getCached, setCached } from "../api/cache";
-import { getApiLocale } from "../api/locale";
 import { WidgetData } from "../interfaces/api-response";
 
-const CACHE_KEY_PREFIX = "lareferencia_widget_data";
+const CACHE_KEY = "lareferencia_widget_data";
 
 interface UseWidgetDataReturn {
   data: WidgetData | null;
@@ -20,11 +19,8 @@ export function useWidgetData(): UseWidgetDataReturn {
   useEffect(() => {
     let cancelled = false;
 
-    const locale = getApiLocale();
-    const cacheKey = `${CACHE_KEY_PREFIX}_${locale}`;
-
     const load = async () => {
-      const cached = getCached<WidgetData>(cacheKey);
+      const cached = getCached<WidgetData>(CACHE_KEY);
       if (cached) {
         setData(cached);
         setLoading(false);
@@ -33,15 +29,11 @@ export function useWidgetData(): UseWidgetDataReturn {
 
       try {
         const [formats, networks, { items: languages, resultCount }] =
-          await Promise.all([
-            fetchFormats(locale),
-            fetchNetworks(locale),
-            fetchLanguages(locale),
-          ]);
+          await Promise.all([fetchFormats(), fetchNetworks(), fetchLanguages()]);
 
         if (!cancelled) {
           const widgetData: WidgetData = { formats, networks, languages, resultCount };
-          setCached(cacheKey, widgetData);
+          setCached(CACHE_KEY, widgetData);
           setData(widgetData);
         }
       } catch (err) {
